@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My App</title>
+<style>
+  html, body { margin:0; height:100%; background:#000; color:#fff; font-family:sans-serif; }
+  body { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .loader { width:44px; height:44px; border:4px solid #333; border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  button { display:none; margin-top:20px; padding:12px 28px; border:0; border-radius:8px; font-size:16px; }
+</style>
+</head>
+<body>
+  <div class="loader" id="loader"></div>
+  <p id="msg">Loading...</p>
+  <button id="retry" onclick="openLink()">Retry</button>
+
+<script>
+  // ↓↓↓ YAHAN APNA LINK DAALO ↓↓↓
+  var APP_LINK = "https://ifbars.github.io/Kirimine/";
+  // ↑↑↑ SIRF YE BADALNA HAI ↑↑↑
+
+  function openLink() {
+    var offline = navigator.onLine === false;
+    document.getElementById("loader").style.display = offline ? "none" : "block";
+    document.getElementById("retry").style.display = offline ? "inline-block" : "none";
+    document.getElementById("msg").textContent = offline ? "Internet connection nahi hai" : "Loading...";
+    if (!offline) window.location.replace(APP_LINK);
+  }
+
+  window.addEventListener("online", openLink);
+  openLink();
+</script>
+</body>
+</html>
